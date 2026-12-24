@@ -1,0 +1,225 @@
+.hidden-note #root { visibility: hidden }
+.editor-shell {
+  height: 100vh;
+  height: var(--visible-height, 100dvh);
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--bg-top), var(--bg) 70%);
+}
+.editor-header {
+  padding: 17px 3%;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.editor-header .brand { font-size: 24px; gap: 8px }
+.editor-header .brand, .actions { flex-shrink: 0 }
+.editor-header .brand img { height: 34px }
+.editor-header > .theme, .actions { margin-left: auto }
+.actions { display: flex; align-items: center; gap: 9px }
+.actions .secondary { margin-left: 6px }
+.address-link { color: var(--body); font-size: 15px; gap: 10px; min-width: 0 }
+.address-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.address-link:hover { color: var(--accent) }
+.center {
+  min-height: 72vh;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  background: radial-gradient(ellipse 52% 74% at 50% 45%, var(--glow), transparent);
+  padding: 26px 0 8vh;
+}
+.panel { width: min(420px, 91vw); text-align: center; box-shadow: 0 22px 60px #010b2421 }
+.panel h1 { margin: 15px 0 8px }
+.panel .feature-icon { margin: 0 auto }
+.panel .link { margin-top: 24px }
+.panel .hint { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 16px; font-size: 13px; color: var(--muted) }
+.note-path { overflow-wrap: anywhere; color: var(--accent) !important }
+.form-field { margin-top: 18px; text-align: left }
+.form-field label { display: inline-block; margin-bottom: 7px; font-size: 14px; font-weight: 550 }
+.password, .manual-copy, .title-input {
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 14px;
+  background: var(--input);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  height: 49px;
+  width: 100%;
+}
+.password:focus-within, .manual-copy:focus, .title-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--faint); outline: none }
+.title-input { padding: 0 14px; font-size: 16px }
+.dialog-content .rename-hint { margin-top: 8px; font-size: 13px; color: var(--muted) }
+.password input { min-width: 0; flex: 1; height: 100%; outline: none }
+.manual-copy { margin-top: 16px }
+.backup-file { font-size: 14px; width: 100%; margin-top: 20px; color: var(--body) }
+.backup-file::file-selector-button { padding: 10px 12px; border: 1px solid var(--rim); border-radius: 9px; background: var(--faint); color: var(--accent); cursor: pointer; margin-right: 12px }
+.option-list { margin-top: 17px }
+.option-list button { display: flex; width: 100%; gap: 13px; justify-content: flex-start; font-size: 15px; text-align: left; padding: 13px 10px; border-radius: 10px }
+.option-list button:hover { background: var(--faint) }
+.option-list svg { width: 19px; height: 19px; color: var(--accent) }
+.danger-text, .danger-text svg { color: var(--danger) }
+.confirm { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 24px }
+
+.workspace {
+  padding: 28px 3% max(22px, 3vh);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  width: min(100%, 1520px);
+}
+.tabs-row { display: flex; align-items: center; gap: 6px; min-width: 0 }
+.tabs {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rim) transparent;
+  gap: 3px;
+}
+.tab-slot {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  min-width: 102px;
+  max-width: min(242px, 100%);
+  border-radius: 12px 12px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  color: var(--body);
+}
+.tab-slot [role=tab] {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 46px;
+  padding: 4px 20px;
+  border-radius: inherit;
+}
+.tab-slot [role=tab] span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.tab-slot.selected { color: var(--ink); background: var(--editor); border-color: var(--line); box-shadow: inset 0 3px 0 #438bff }
+.selected [role=tab] { padding-right: 1px }
+.tab-slot:not(.selected):hover { background: var(--faint) }
+.tab-pencil { flex: 0 0 40px; color: var(--accent); border-radius: 8px }
+.tab-pencil:hover { color: var(--ink); background: var(--faint) }
+.tabs button:focus-visible { outline-offset: -4px }
+.list-tabs { width: auto; margin-left: auto; padding-inline: 10px; font-size: 13px; gap: 6px }
+.tab-list { overflow-y: auto; overscroll-behavior: contain; max-height: min(56dvh, 420px); scrollbar-width: thin }
+.tab-list-row { display: flex; align-items: center; gap: 2px; border-top: 1px solid var(--line) }
+.tab-list-row .icon { height: 44px; width: 44px }
+.tab-list-row .icon:last-child:hover { color: var(--danger) }
+.pick-tab { flex: 1; min-width: 0; text-align: left; padding: 12px 4px; justify-content: flex-start; font-size: 15px }
+.pick-tab small { color: var(--muted); text-align: center; min-width: 17px }
+.pick-tab span { overflow-wrap: anywhere }
+.pick-tab[aria-current=true], .pick-tab:hover { color: var(--accent) }
+.tab-list button:focus-visible { outline-offset: -3px }
+.paper {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 0 14px 14px;
+  background: var(--editor);
+}
+.paper textarea {
+  resize: none;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  outline: 0;
+  padding: 28px 32px;
+  line-height: 1.75;
+  font-size: 17px;
+  tab-size: 4;
+  scrollbar-width: thin;
+}
+.paper textarea::placeholder { color: var(--muted) }
+.statusbar, .statusbar span { display: flex; align-items: center; gap: 8px }
+.statusbar { border-top: 1px solid var(--line); padding: 14px 24px; justify-content: space-between; font-size: 13px; color: var(--muted); flex-wrap: wrap }
+.statusbar [role=status] { color: var(--body) }
+.statusbar [role=status] svg { color: var(--accent) }
+.statusbar .pending { color: var(--body) }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f5ba45 }
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 90%;
+  width: max-content;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: var(--overlay);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 20px #0109223b;
+  color: var(--success);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+}
+.toast.failure { color: var(--danger); padding: 8px 8px 8px 16px }
+.spin { animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (max-width: 760px) {
+  .editor-header { padding: 8px 4% 6px; gap: 2px 6px; flex-wrap: wrap }
+  .editor-header .brand { font-size: 20px; gap: 6px }
+  .editor-header .brand img { height: 30px }
+  .address-link { order: 3; width: 100%; justify-content: flex-start; min-height: 32px; font-size: 14px }
+  .actions { gap: 1px }
+  .actions .icon, .tabs-row .icon { width: 42px; height: 44px }
+  .actions .primary { min-height: 42px; padding: 8px 13px; font-size: 14px; gap: 6px; margin-left: 3px }
+  .actions .secondary { padding: 6px; min-width: 42px; min-height: 44px; margin-left: 0; border: none }
+  .actions .secondary span { display: none }
+  .actions .secondary svg { width: 18px; height: 18px }
+  .workspace { padding: 10px 3% max(10px, env(safe-area-inset-bottom)); min-width: 0 }
+  .paper textarea { padding: 16px; font-size: 16px; line-height: 1.6 }
+  .tabs-row { gap: 2px }
+  .tabs {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, var(--left-edge, #000), #000 16px, #000 calc(100% - 16px), var(--right-edge, #000));
+  }
+  .tabs.more-left { --left-edge: transparent }
+  .tabs.more-right { --right-edge: transparent }
+  .tabs::-webkit-scrollbar { display: none }
+  .tab-slot { min-width: 76px; max-width: min(47vw, 210px) }
+  .tab-slot.selected { min-width: 90px }
+  .tab-slot:only-child { max-width: min(72vw, 260px) }
+  .tab-slot [role=tab] { min-height: 46px; padding-inline: 14px }
+  .tab-slot.selected [role=tab] { padding-right: 0 }
+  .tab-pencil { flex-basis: 44px }
+  .tabs-row .list-tabs { width: auto; padding-inline: 8px; gap: 5px }
+  .tabs-row .remove-tab { display: none }
+  .statusbar { padding: 11px 12px; font-size: 12px; gap: 6px }
+  .statusbar span { gap: 5px }
+  .toast { bottom: 66px }
+}
+@media (max-width: 390px) {
+  .editor-header { padding-inline: 10px }
+  .editor-header .brand { font-size: 18px }
+  .actions .icon, .actions .secondary { width: 40px; min-width: 40px }
+  .confirm button { padding-inline: 12px; font-size: 14px }
+  .statusbar { font-size: 11px; padding: 10px }
+}
+@media (max-width: 359px) {
+  .editor-header:has(.actions) .brand { font-size: 0; gap: 0 }
+  .tab-list-row .icon { width: 40px }
+}
+@media (max-height: 500px) {
+  .workspace { padding-block: 5px }
+  .editor-header { padding-block: 4px }
+  .paper textarea { padding: 10px 16px }
+  .statusbar { padding-block: 6px }
+  .center { padding-block: 12px; min-height: auto }
+}
+@media (max-height: 500px) and (min-width: 570px) {
+  .editor-header { flex-wrap: nowrap; padding-inline: 3% }
+  .address-link { order: 0; width: auto; margin-left: 8px }
+}
